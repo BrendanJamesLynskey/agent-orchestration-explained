@@ -18,6 +18,10 @@ The animation runs an order workflow: reserve stock, charge the card £40, choos
 - **Lost reply.** The same without a crash: the charge succeeds but its reply is lost; after a <V of="consts.timeout_ms" fmt="ms" /> timeout the worker retries. <V of="durable_summary.lost_reply|nokey|marker.charges" fmt="int" /> charges without a key, <V of="durable_summary.lost_reply|key|marker.charges" fmt="int" /> with one.
 - **Crash in shipping, with the clock read in the code.** The code chooses express shipping because the clock says it is early. The replay runs later, the same line now chooses standard, and the command no longer matches the history: a **non-determinism error** at the first command that differs, and the workflow is stuck until the code is fixed. Record the choice in the history (a marker: the role Temporal's `SideEffect` call plays) and the replay reads it back: the run completes. Temporal's documentation puts the rule plainly: workflow code "must be deterministic to support replay".
 
+<span id="or-retry-count" />
+
+The charge count without a key follows from the retries. If each reply is lost with probability $q$ and the worker tries up to $A$ times, attempt $i + 1$ happens only if the first $i$ replies were lost, so the expected number of charges is $1 + q + q^2 + \dots$ up to $A$ terms, and the chance of a second charge is $q$. With a key it is always one.
+
 <span id="or-langgraph-durable" />
 
 LangGraph's checkpoints play the history's part, and the same rules apply to its nodes: a node that is re-run after a crash or an interrupt repeats its side effects, so make them idempotent, and keep anything that varies between runs (the clock, random numbers, a model's sampled answer) in the state rather than recomputed. Its `durability` setting chooses when the writes are persisted: `"sync"` before the next step starts, `"async"` while the next step runs, `"exit"` only when the graph exits (the `Durability` type in langgraph <V of="conformance.langgraph" fmt="raw" />'s `types.py`).
@@ -86,8 +90,8 @@ if (ev.type !== "activity_scheduled" || ev.activity !== name) return nondet(ev, 
   input="number"
   of="durable.sweeps.10.expected_no_key"
   q="Each reply is lost with probability 0.2 and the worker tries up to 3 times, with no key. What is the expected number of charges per order?"
-  href="#or-charges-maths"
-  more="The arithmetic of retries"
+  href="#or-retry-count"
+  more="Counting the charges"
 >
   $1 + q + q^2$: attempt $i + 1$ happens only if the first $i$ replies were
   lost. The seeded sweep of <V of="durable.sweeps.10.runs" fmt="int" /> orders
