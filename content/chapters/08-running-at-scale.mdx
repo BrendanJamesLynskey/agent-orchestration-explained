@@ -27,13 +27,13 @@ The limits (<V of="scale.defaults.rpm" fmt="int" /> requests, <V of="scale.defau
 
 <Layer kind="maths">
 
-Let a workflow make $k$ calls with $I$ uncached input and $O$ output tokens in all. The buckets admit at most RPM$/k$, ITPM$/I$ and OTPM$/O$ workflows a minute, and $C$ concurrent slots admit at most $C$ divided by the busy time per workflow; the capacity $\mu$ is the smallest. When the arrival rate $\lambda$ exceeds $\mu$ the queue grows without bound (the simulation's run ends only because arrivals stop); below it the queue is finite, but its waits grow sharply as $\rho = \lambda/\mu \to 1$, the shape every queueing model shares (for the simplest, M/M/1, the mean time in the system is $1/(\mu - \lambda)$). The engine's tests check that the simulated throughput saturates at $\mu$ when it is overloaded.
+Let a workflow make $k$ calls with $I$ uncached input and $O$ output tokens in all. The provider's limits are RPM (requests per minute), ITPM and OTPM (input and output tokens per minute) and $C$ (concurrent requests). The buckets admit at most RPM$/k$, ITPM$/I$ and OTPM$/O$ workflows a minute, and $C$ concurrent slots admit at most $C$ divided by the busy time per workflow; the capacity $\mu$ is the smallest. When the arrival rate $\lambda$ exceeds $\mu$ the queue grows without bound (the simulation's run ends only because arrivals stop); below it the queue is finite, but its waits grow sharply as $\rho = \lambda/\mu \to 1$, the shape every queueing model shares (for the simplest, M/M/1, the mean time in the system is $1/(\mu - \lambda)$). The engine's tests check that the simulated throughput saturates at $\mu$ when it is overloaded.
 
 <span id="or-little" />
 
-**Little's law**, $L = \lambda W$ (J. D. C. Little, _A proof for the queuing formula L = λW_, Operations Research 1961, doi:10.1287/opre.9.3.383), holds for any stable system: the average number of workflows in the system is the arrival rate times the average time each spends there. In the simulation it is an identity, which the engine's tests check: the area under the "in system" curve equals the sum of the workflows' latencies.
+**Little's law**, $L = \lambda W$, with $L$ the average number of workflows in the system and $W$ the average time each spends there (J. D. C. Little, _A proof for the queuing formula L = λW_, Operations Research 1961, doi:10.1287/opre.9.3.383), holds for any stable system: the average number of workflows in the system is the arrival rate times the average time each spends there. In the simulation it is an identity, which the engine's tests check: the area under the "in system" curve equals the sum of the workflows' latencies.
 
-Percentiles are nearest-rank: the $p_{95}$ of $m$ latencies is the $\lceil 0.95\,m \rceil$-th smallest.
+Percentiles are nearest-rank: the $p_{95}$ (the 95th percentile) of $m$ latencies is the $\lceil 0.95\,m \rceil$-th smallest.
 
 </Layer>
 
