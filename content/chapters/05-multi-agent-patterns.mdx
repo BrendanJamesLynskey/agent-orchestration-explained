@@ -110,9 +110,9 @@ return call.prefix >= price.min_tokens && call.prefix > 0 ? call.prefix : 0;
   href="#or-patterns"
   more="Six patterns"
 >
-  The chapter's count is $3k + 1$ calls for $k$ sub-questions, all one at a
-  time, against $k + 1$ for the single agent, which makes
-  <V of="pat.4|700|10.single.model_calls" fmt="int" />.
+  All one at a time, against <V of="pat.4|700|10.single.model_calls" fmt="int" />
+  for the single agent: every sub-question costs the supervisor about three calls,
+  where the single agent makes about one.
 </Check>
 
 </CheckYourself>
