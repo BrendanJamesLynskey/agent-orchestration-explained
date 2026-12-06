@@ -11,6 +11,7 @@ import { useMemo, useState, type ReactNode } from "react";
 
 import { AnimationPanel } from "@/components/anim/AnimationPanel";
 import { useStepper } from "@/components/anim/useStepper";
+import { ColourKey } from "@/components/ui/ColourKey";
 import { Choice, Segmented, Stat } from "@/components/ui/Controls";
 import { useSvgFont } from "@/components/viz/useSvgFont";
 import { O, type Obj } from "@/lib/engine";
@@ -239,6 +240,21 @@ function Patterns({
           </text>
         ))}
       </svg>
+      <ColourKey
+        className="mb-2"
+        items={[
+          { label: "Model call, running", colour: STATE_COLOUR.active },
+          { label: "Model call, done", colour: MUTED.light },
+          {
+            label: "Tool call (half height), running",
+            colour: OKABE_ITO.orange,
+          },
+          { label: "Tool call, done", colour: "#e9c27a" },
+          { label: "Call not started yet", colour: "none", outline: true },
+          { label: "Agent's context (right)", colour: OKABE_ITO.sky },
+          { label: "Now", colour: OKABE_ITO.vermillion, mark: "line" },
+        ]}
+      />
       <div
         className="grid grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,1fr))] gap-1 text-[11px] sm:grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))] sm:gap-x-2 sm:text-xs"
         data-testid="compare"
