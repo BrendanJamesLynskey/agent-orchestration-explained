@@ -40,7 +40,7 @@ The workflow, the payment service, the shipping cut-off and every time (the <V o
 
 Let each attempt's reply be lost independently with probability $q$, and allow $A$ attempts. Without a key every attempt charges, and attempt $i+1$ happens only if the first $i$ replies were lost, so the expected number of charges is the geometric sum in the equation; the card is charged at least twice exactly when the first reply is lost, probability $q$ (for $A \ge 2$), and the order fails with every reply lost, probability $q^A$. With a key the service charges once whatever happens to the replies. At $q = 0.2$ and $A = 3$ the sum is $1 + 0.2 + 0.04 = 1.24$; the seeded sweep in the widget gives the simulated value beside each closed form, and the engine's tests require them to agree within four standard errors.
 
-Replay is deterministic only if the code is: replaying history $H = (e_0, e_1, \ldots)$ must issue the same command sequence the first run did, $\mathrm{cmd}_i(\text{code}, H_{<i}) = e_i$ for every recorded command. Reading the clock makes $\mathrm{cmd}_i$ depend on when the replay runs; recording the value as a marker makes it depend only on $H$.
+Replay is deterministic only if the code is: replaying the recorded history $H = (e_0, e_1, \ldots)$ of events $e_i$ must issue the same command sequence the first run did, $\mathrm{cmd}_i(\text{code}, H_{<i}) = e_i$ for every recorded command ($\mathrm{cmd}_i$ is the $i$-th command the code issues, given the history $H_{<i}$ before it). Reading the clock makes $\mathrm{cmd}_i$ depend on when the replay runs; recording the value as a marker makes it depend only on $H$.
 
 </Layer>
 

@@ -33,9 +33,9 @@ The node durations are illustrative; the ordering, the error and what the router
 
 <span id="or-reducer-maths" />
 
-Let $W_s(k) = (w_{(1)}, \ldots, w_{(m)})$ be the writes to key $k$ in super-step $s$, sorted by the writing node's name. The new value is the left fold in the equation above. With $r_k(a, b) = b$ and $m > 1$ the step fails. With list concatenation the result keeps every write in that order; with an associative and commutative reducer such as $\max$ or integer $+$ the order does not matter at all, which is the property to aim for when parallel branches write one key.
+Let $W_s(k) = (w_{(1)}, \ldots, w_{(m)})$ be the writes to key $k$ in super-step $s$, sorted by the writing node's name ($m$ is how many nodes wrote). The state at the start of the step is the snapshot $v_s$, $v_s[k]$ is its value for key $k$, and $r_k$ is that key's reducer, which merges one write into the value. The new value is the left fold in the equation above. With $r_k(a, b) = b$ and $m > 1$ the step fails. With list concatenation the result keeps every write in that order; with an associative and commutative reducer such as $\max$ or integer $+$ the order does not matter at all, which is the property to aim for when parallel branches write one key.
 
-A router on node $u$ evaluates on $v_s \oplus w_u$, the snapshot with only $u$'s own writes applied through the reducers. So a routing decision can depend on what $u$ just wrote, but never on a sibling in the same step: if it must, put the router after a join.
+A router on node $u$ evaluates on $v_s \oplus w_u$ ($\oplus$ means applying writes through the reducers), the snapshot with only $u$'s own writes applied through the reducers. So a routing decision can depend on what $u$ just wrote, but never on a sibling in the same step: if it must, put the router after a join.
 
 </Layer>
 
